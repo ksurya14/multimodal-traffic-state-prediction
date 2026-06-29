@@ -174,6 +174,7 @@ The Streamlit application provides:
 
 <p align="center">
 <img src="assets/dashboard.png" width="900">
+<img src="assets/dashboard_reference_2.png" width="900">
 </p>
 
 ---
