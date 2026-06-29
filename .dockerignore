@@ -1,0 +1,38 @@
+# Exclude large data files - mount as volumes instead
+dataset/raw/
+dataset/DETRAC-train-data/
+dataset/DETRAC-test-data/
+dataset/bdd100k/
+
+# Exclude Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Exclude notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Exclude git
+.git/
+.gitignore
+
+# Exclude IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Exclude OS files
+.DS_Store
+Thumbs.db
+
+# Exclude logs
+*.log
+wandb/
+
+# Keep processed parquet and checkpoints (needed for inference)
+# dataset/processed/ -- DO include
+# outputs/           -- DO include

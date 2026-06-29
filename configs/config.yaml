@@ -1,0 +1,69 @@
+paths:
+  dataset_dir: "./dataset"
+  processed_dir: "./dataset/processed"
+  checkpoint_dir: "./outputs/checkpoints"
+  results_dir: "./outputs/results"
+  plots_dir: "./outputs/plots"
+
+dataset:
+  image_width: 960
+  image_height: 540
+  weather_classes: ["sunny", "cloudy", "rainy"]
+  scene_types: ["highway", "intersection", "urban"]
+  congestion_classes: ["Free", "Moderate", "Congested"]
+  congestion_thresholds:
+    free_max: 5
+    moderate_max: 15
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+detection:
+  yolo_model: "yolov8m.pt"
+  confidence: 0.30
+  iou: 0.45
+  # COCO class IDs for vehicles
+  vehicle_class_ids: [2, 3, 5, 7]   # car, motorcycle, bus, truck
+  sigma: 15
+  density_output_size: [128, 128]
+  class_weights:
+    car: 1.0
+    motorcycle: 0.5
+    bus: 2.5
+    truck: 2.0
+
+weather_encoder:
+  input_dim: 6          # 4 one-hot weather + 2 sinusoidal time
+  hidden_dim: 128
+  output_dim: 64
+  num_layers: 2
+  dropout: 0.1
+
+fusion:
+  density_feature_dim: 7
+  density_feature_dim_B2: 5
+  weather_dim: 64
+  hidden_dims: [128, 64]
+  output_dim: 32
+  dropout: 0.2
+
+classifier:
+  n_estimators: 300
+  max_depth: 12
+  min_samples_split: 4
+  min_samples_leaf: 2
+  class_weight: "balanced"
+  random_state: 42
+
+training:
+  epochs: 10
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  early_stopping_patience: 12
+  modality_warmup_epochs: 10
+  seed: 42
+
+evaluation:
+  target_macro_f1: 0.80
